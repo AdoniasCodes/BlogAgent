@@ -182,7 +182,7 @@ export async function generateBlogAction(projectId: string, topic: string, ideaI
         });
 
         if (result.content_md) {
-            await addBlog(projectId, topic, result.funnel_stage, result.content_md);
+            await addBlog(projectId, topic, result.funnel_stage, result.content_md, new Date());
             if(ideaId) {
                 await updateIdea(ideaId, { status: 'drafted' });
             }

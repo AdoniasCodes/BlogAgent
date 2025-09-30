@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Wand2, Trash2, Filter } from "lucide-react";
 import { Label } from "../ui/label";
+import React from 'react';
 
 const initialState = { message: null, errors: {} };
 
@@ -23,7 +24,7 @@ function SubmitButton() {
 }
 
 export function PreferencesManager({ projectId, preferences }: { projectId: string; preferences: Preference[] }) {
-  const [formState, formAction] = useActionState(createPreferencesAction.bind(null, projectId), initialState);
+  const [formState, formAction] = React.useActionState(createPreferencesAction.bind(null, projectId), initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const [filter, setFilter] = useState<string>("ALL");

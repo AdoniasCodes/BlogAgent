@@ -19,6 +19,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Plus } from "lucide-react";
+import React from 'react';
 
 const initialState = {
   message: null,
@@ -30,7 +31,7 @@ export function ProjectSelector({ projects, currentProjectId }: { projects: Proj
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
-  const [formState, formAction] = useActionState(createProjectAction, initialState);
+  const [formState, formAction] = React.useActionState(createProjectAction, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

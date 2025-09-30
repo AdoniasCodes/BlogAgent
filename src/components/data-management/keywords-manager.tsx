@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Trash2 } from "lucide-react";
+import React from 'react';
 
 const initialState = { message: null, errors: {} };
 
@@ -22,7 +23,7 @@ function SubmitButton() {
 }
 
 export function KeywordsManager({ projectId, keywords }: { projectId: string; keywords: Keyword[] }) {
-  const [formState, formAction] = useActionState(createKeywordsAction.bind(null, projectId), initialState);
+  const [formState, formAction] = React.useActionState(createKeywordsAction.bind(null, projectId), initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

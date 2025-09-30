@@ -160,9 +160,9 @@ export async function getBlogs(projectId: string): Promise<Blog[]> {
   return blogs.filter(b => b.projectId === projectId).sort((a, b) => b.created_at.getTime() - a.created_at.getTime());
 }
 
-export async function addBlog(projectId: string, title: string, funnel_stage: 'TOFU' | 'MOFU' | 'BOFU', content_md: string): Promise<Blog> {
+export async function addBlog(projectId: string, title: string, funnel_stage: 'TOFU' | 'MOFU' | 'BOFU', content_md: string, createdAt: Date): Promise<Blog> {
   await simulateDelay();
-  const newBlog: Blog = { id: generateId('blog'), projectId, title, funnel_stage, content_md, created_at: new Date() };
+  const newBlog: Blog = { id: generateId('blog'), projectId, title, funnel_stage, content_md, created_at: createdAt };
   blogs.unshift(newBlog);
   return newBlog;
 }
