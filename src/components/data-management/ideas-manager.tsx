@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Trash2, Lightbulb, CheckCircle2, Circle } from "lucide-react";
+import React from "react";
 
 const initialState = { message: null, errors: {} };
 
@@ -23,7 +24,7 @@ function SubmitButton() {
 }
 
 export function IdeasManager({ projectId, ideas }: { projectId: string; ideas: Idea[] }) {
-  const [formState, formAction] = useActionState(createIdeaAction.bind(null, projectId), initialState);
+  const [formState, formAction] = React.useActionState(createIdeaAction.bind(null, projectId), initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

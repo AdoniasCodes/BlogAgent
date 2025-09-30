@@ -27,8 +27,8 @@ let blogs: Blog[] = [
   { id: 'blog_2', projectId: 'proj_1', title: 'Top 5 BI Tools for Small Businesses', funnel_stage: 'MOFU', content_md: '# Top 5 BI Tools\n\nContent for the MOFU blog post.', created_at: new Date('2023-10-28T14:30:00Z') },
 ];
 
-let idCounter = 0;
-const generateId = (prefix: string) => `${prefix}_${Date.now()}_${idCounter++}`;
+let idCounter = 100; // Start from a higher number to avoid conflicts with initial data
+const generateId = (prefix: string) => `${prefix}_${idCounter++}`;
 
 
 const simulateDelay = () => new Promise(res => setTimeout(res, 50));
