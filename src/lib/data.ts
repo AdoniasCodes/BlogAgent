@@ -158,7 +158,7 @@ export async function getBlogs(projectId: string): Promise<Blog[]> {
 
 export async function addBlog(projectId: string, title: string, funnel_stage: 'TOFU' | 'MOFU' | 'BOFU', content_md: string): Promise<Blog> {
   await simulateDelay();
-  const newBlog: Blog = { id: `blog_${Date.now()}`, projectId, title, funnel_stage, content_md, created_at: new Date() };
+  const newBlog: Blog = { id: `blog_${Date.now()}`, projectId, title, funnel_stage, content_md, created_at: new Date('2023-10-29T12:00:00Z') };
   blogs.unshift(newBlog);
   return newBlog;
 }
