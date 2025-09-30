@@ -1,7 +1,7 @@
 'use server';
 
 /**
- * @fileOverview A flow for suggesting blog topics based on project keywords and niche.
+ * @fileOverview A flow for suggesting blog topics based on project keywords, niche, custom instructions, and example topics.
  *
  * - suggestBlogTopics - A function that suggests blog topics.
  * - SuggestBlogTopicsInput - The input type for the suggestBlogTopics function.
@@ -14,6 +14,8 @@ import {z} from 'genkit';
 const SuggestBlogTopicsInputSchema = z.object({
   keywords: z.string().describe('Comma-separated list of keywords for the project.'),
   projectName: z.string().describe('The name of the project.'),
+  customInstructions: z.string().optional().describe('Custom instructions from the user.'),
+  exampleTopics: z.string().optional().describe('A list of example blog topics to guide the AI.'),
 });
 export type SuggestBlogTopicsInput = z.infer<typeof SuggestBlogTopicsInputSchema>;
 
@@ -30,12 +32,23 @@ const prompt = ai.definePrompt({
   name: 'suggestBlogTopicsPrompt',
   input: {schema: SuggestBlogTopicsInputSchema},
   output: {schema: SuggestBlogTopicsOutputSchema},
-  prompt: `You are a content marketing expert. Suggest 5-10 relevant and current blog topics based on the project's keywords and niche.
+  prompt: `You are a content marketing expert. Your task is to suggest 5-10 relevant and current blog topics.
 
-Project Name: {{{projectName}}}
-Keywords: {{{keywords}}}
+Analyze the following information to generate your suggestions:
+1.  **Project Name:** {{{projectName}}}
+2.  **Keywords:** {{{keywords}}}
 
-Ensure the topics are engaging and suitable for attracting the target audience.`,
+{{#if exampleTopics}}
+3.  **Example Topics for Style Reference:**
+{{{exampleTopics}}}
+{{/if}}
+
+{{#if customInstructions}}
+4.  **Specific User Instructions:**
+{{{customInstructions}}}
+{{/if}}
+
+Based on all the provided information, generate a list of engaging blog topics suitable for attracting the target audience. Ensure your suggestions align with the style and themes of the example topics if they were provided.`,
 });
 
 const suggestBlogTopicsFlow = ai.defineFlow(

@@ -136,7 +136,7 @@ export async function deleteIdeaAction(id: string, projectId: string) {
   revalidatePath(`/?projectId=${projectId}`);
 }
 
-export async function suggestTopicsAction(projectId: string) {
+export async function suggestTopicsAction(projectId: string, formData: FormData) {
   try {
     const [project, keywords] = await Promise.all([
       getProject(projectId),
@@ -145,9 +145,14 @@ export async function suggestTopicsAction(projectId: string) {
     
     if (!project) throw new Error('Project not found');
 
+    const customInstructions = formData.get('customInstructions') as string;
+    const exampleTopics = formData.get('exampleTopics') as string;
+
     const result = await suggestBlogTopics({
       projectName: project.name,
       keywords: keywords.map(k => k.word).join(', '),
+      customInstructions,
+      exampleTopics,
     });
 
     if (result.topics && result.topics.length > 0) {
