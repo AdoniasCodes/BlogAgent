@@ -28,6 +28,7 @@ const extractPreferencesPrompt = ai.definePrompt({
   name: 'extractPreferencesPrompt',
   input: {schema: z.string()},
   output: {schema: ExtractPreferencesOutputSchema},
+  model: 'googleai/gemini-1.5-pro-preview',
   prompt: `You are an expert in content marketing strategy. Your task is to analyze the following text and extract a structured list of content preferences.
 
 For each distinct preference you identify, classify it into one of the following categories:
