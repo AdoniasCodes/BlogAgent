@@ -1,8 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useFormState } from "react-dom";
-import { useEffect, useRef, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import type { Project } from "@/lib/types";
 import { createProjectAction } from "@/lib/actions";
@@ -31,7 +30,7 @@ export function ProjectSelector({ projects, currentProjectId }: { projects: Proj
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [open, setOpen] = useState(false);
-  const [formState, formAction] = useFormState(createProjectAction, initialState);
+  const [formState, formAction] = useActionState(createProjectAction, initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

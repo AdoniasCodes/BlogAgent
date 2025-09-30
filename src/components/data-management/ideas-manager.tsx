@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react-dom";
 import { useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import type { Idea } from "@/lib/types";
@@ -23,7 +23,7 @@ function SubmitButton() {
 }
 
 export function IdeasManager({ projectId, ideas }: { projectId: string; ideas: Idea[] }) {
-  const [formState, formAction] = useFormState(createIdeaAction.bind(null, projectId), initialState);
+  const [formState, formAction] = useActionState(createIdeaAction.bind(null, projectId), initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 

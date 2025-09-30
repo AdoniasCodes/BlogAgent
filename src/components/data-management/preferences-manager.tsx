@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import type { Preference } from "@/lib/types";
@@ -23,7 +23,7 @@ function SubmitButton() {
 }
 
 export function PreferencesManager({ projectId, preferences }: { projectId: string; preferences: Preference[] }) {
-  const [formState, formAction] = useFormState(createPreferencesAction.bind(null, projectId), initialState);
+  const [formState, formAction] = useActionState(createPreferencesAction.bind(null, projectId), initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const [filter, setFilter] = useState<string>("ALL");

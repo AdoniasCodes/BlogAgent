@@ -1,6 +1,6 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState, useFormStatus } from "react-dom";
 import { useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import type { Keyword } from "@/lib/types";
@@ -22,7 +22,7 @@ function SubmitButton() {
 }
 
 export function KeywordsManager({ projectId, keywords }: { projectId: string; keywords: Keyword[] }) {
-  const [formState, formAction] = useFormState(createKeywordsAction.bind(null, projectId), initialState);
+  const [formState, formAction] = useActionState(createKeywordsAction.bind(null, projectId), initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
