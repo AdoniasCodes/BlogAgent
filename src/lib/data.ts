@@ -27,6 +27,10 @@ let blogs: Blog[] = [
   { id: 'blog_2', projectId: 'proj_1', title: 'Top 5 BI Tools for Small Businesses', funnel_stage: 'MOFU', content_md: '# Top 5 BI Tools\n\nContent for the MOFU blog post.', created_at: new Date('2023-10-28T14:30:00Z') },
 ];
 
+let idCounter = 0;
+const generateId = (prefix: string) => `${prefix}_${Date.now()}_${idCounter++}`;
+
+
 const simulateDelay = () => new Promise(res => setTimeout(res, 50));
 
 // Projects
@@ -42,7 +46,7 @@ export async function getProject(id: string): Promise<Project | undefined> {
 
 export async function addProject(name: string): Promise<Project> {
   await simulateDelay();
-  const newProject: Project = { id: `proj_${Date.now()}`, name };
+  const newProject: Project = { id: generateId('proj'), name };
   projects.push(newProject);
   return newProject;
 }
@@ -70,15 +74,15 @@ export async function getPreferences(projectId: string): Promise<Preference[]> {
 
 export async function addPreference(projectId: string, type: string, value: string): Promise<Preference> {
   await simulateDelay();
-  const newPreference: Preference = { id: `pref_${Date.now()}`, projectId, type, value };
+  const newPreference: Preference = { id: generateId('pref'), projectId, type, value };
   preferences.push(newPreference);
   return newPreference;
 }
 
 export async function addManyPreferences(projectId: string, newPreferences: { type: string, value: string }[]): Promise<void> {
     await simulateDelay();
-    const toAdd: Preference[] = newPreferences.map((p, i) => ({
-        id: `pref_${Date.now()}_${i}`,
+    const toAdd: Preference[] = newPreferences.map((p) => ({
+        id: generateId('pref'),
         projectId,
         type: p.type,
         value: p.value,
@@ -100,15 +104,15 @@ export async function getKeywords(projectId: string): Promise<Keyword[]> {
 
 export async function addKeyword(projectId: string, word: string): Promise<Keyword> {
   await simulateDelay();
-  const newKeyword: Keyword = { id: `key_${Date.now()}`, projectId, word };
+  const newKeyword: Keyword = { id: generateId('key'), projectId, word };
   keywords.push(newKeyword);
   return newKeyword;
 }
 
 export async function addManyKeywords(projectId: string, words: string[]): Promise<void> {
   await simulateDelay();
-  const toAdd: Keyword[] = words.map((word, i) => ({
-    id: `key_${Date.now()}_${i}`,
+  const toAdd: Keyword[] = words.map((word) => ({
+    id: generateId('key'),
     projectId,
     word: word.trim(),
   })).filter(k => k.word.length > 0);
@@ -129,7 +133,7 @@ export async function getIdeas(projectId: string): Promise<Idea[]> {
 
 export async function addIdea(projectId: string, title: string): Promise<Idea> {
   await simulateDelay();
-  const newIdea: Idea = { id: `idea_${Date.now()}`, projectId, title, status: 'new' };
+  const newIdea: Idea = { id: generateId('idea'), projectId, title, status: 'new' };
   ideas.push(newIdea);
   return newIdea;
 }
@@ -158,7 +162,7 @@ export async function getBlogs(projectId: string): Promise<Blog[]> {
 
 export async function addBlog(projectId: string, title: string, funnel_stage: 'TOFU' | 'MOFU' | 'BOFU', content_md: string): Promise<Blog> {
   await simulateDelay();
-  const newBlog: Blog = { id: `blog_${Date.now()}`, projectId, title, funnel_stage, content_md, created_at: new Date() };
+  const newBlog: Blog = { id: generateId('blog'), projectId, title, funnel_stage, content_md, created_at: new Date() };
   blogs.unshift(newBlog);
   return newBlog;
 }
