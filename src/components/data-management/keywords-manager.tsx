@@ -4,7 +4,7 @@ import { useFormState, useFormStatus } from "react-dom";
 import { useEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import type { Keyword } from "@/lib/types";
-import { createKeywordAction, deleteKeywordAction } from "@/lib/actions";
+import { createKeywordsAction, deleteKeywordAction } from "@/lib/actions";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -22,7 +22,7 @@ function SubmitButton() {
 }
 
 export function KeywordsManager({ projectId, keywords }: { projectId: string; keywords: Keyword[] }) {
-  const [formState, formAction] = useFormState(createKeywordAction.bind(null, projectId), initialState);
+  const [formState, formAction] = useFormState(createKeywordsAction.bind(null, projectId), initialState);
   const { toast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
 
@@ -36,7 +36,7 @@ export function KeywordsManager({ projectId, keywords }: { projectId: string; ke
   return (
     <div className="space-y-4">
       <form action={formAction} ref={formRef} className="flex gap-2">
-        <Input name="word" placeholder="Add SEO keyword..." />
+        <Input name="words" placeholder="Add keywords, separated by commas..." />
         <SubmitButton />
       </form>
       <div className="flex flex-wrap gap-2">

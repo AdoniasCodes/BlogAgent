@@ -6,7 +6,7 @@ export type Project = {
 export type Preference = {
   id: string;
   projectId: string;
-  setting: string;
+  type: string;
   value: string;
 };
 

@@ -7,9 +7,11 @@ import {
   updateProject,
   deleteProject,
   addPreference,
+  addManyPreferences,
   updatePreference,
   deletePreference,
   addKeyword,
+  addManyKeywords,
   updateKeyword,
   deleteKeyword,
   addIdea,
@@ -22,6 +24,7 @@ import {
 } from '@/lib/data';
 import { suggestBlogTopics } from '@/ai/flows/suggest-blog-topics';
 import { generateBlogContent } from '@/ai/flows/generate-blog-content';
+import { extractPreferences } from '@/ai/flows/extract-preferences';
 import { z } from 'zod';
 import type { Idea, Preference, Keyword } from './types';
 
@@ -50,23 +53,29 @@ export async function createProjectAction(prevState: any, formData: FormData) {
 }
 
 const preferenceSchema = z.object({
-  setting: z.string().min(1, { message: 'Setting is required.' }),
-  value: z.string().min(1, { message: 'Value is required.' }),
+  paragraph: z.string().min(10, { message: 'Please provide more details for the AI to extract preferences.' }),
 });
 
-export async function createPreferenceAction(projectId: string, prevState: any, formData: FormData) {
+export async function createPreferencesAction(projectId: string, prevState: any, formData: FormData) {
   const validatedFields = preferenceSchema.safeParse({
-    setting: formData.get('setting'),
-    value: formData.get('value'),
+    paragraph: formData.get('paragraph'),
   });
 
   if (!validatedFields.success) {
     return { errors: validatedFields.error.flatten().fieldErrors };
   }
-
-  await addPreference(projectId, validatedFields.data.setting, validatedFields.data.value);
-  revalidatePath(`/?projectId=${projectId}`);
-  return { success: true, message: 'Preference added.' };
+  
+  try {
+    const { preferences } = await extractPreferences(validatedFields.data.paragraph);
+    if(preferences && preferences.length > 0) {
+      await addManyPreferences(projectId, preferences);
+      revalidatePath(`/?projectId=${projectId}`);
+      return { success: true, message: `${preferences.length} preferences extracted and saved.` };
+    }
+    return { success: false, message: 'AI could not extract any preferences. Try being more specific.' };
+  } catch(e) {
+    return { success: false, message: 'An error occurred while processing your request.' };
+  }
 }
 
 export async function deletePreferenceAction(id: string, projectId: string) {
@@ -75,21 +84,22 @@ export async function deletePreferenceAction(id: string, projectId: string) {
 }
 
 const keywordSchema = z.object({
-  word: z.string().min(1, { message: 'Keyword is required.' }),
+  words: z.string().min(1, { message: 'Keywords are required.' }),
 });
 
-export async function createKeywordAction(projectId: string, prevState: any, formData: FormData) {
+export async function createKeywordsAction(projectId: string, prevState: any, formData: FormData) {
   const validatedFields = keywordSchema.safeParse({
-    word: formData.get('word'),
+    words: formData.get('words'),
   });
 
   if (!validatedFields.success) {
     return { errors: validatedFields.error.flatten().fieldErrors };
   }
 
-  await addKeyword(projectId, validatedFields.data.word);
+  const words = validatedFields.data.words.split(',').map(k => k.trim()).filter(Boolean);
+  await addManyKeywords(projectId, words);
   revalidatePath(`/?projectId=${projectId}`);
-  return { success: true, message: 'Keyword added.' };
+  return { success: true, message: 'Keywords added.' };
 }
 
 export async function deleteKeywordAction(id: string, projectId: string) {
@@ -162,7 +172,7 @@ export async function generateBlogAction(projectId: string, topic: string, ideaI
 
         if (!project) throw new Error("Project not found");
 
-        const preferencesString = preferences.map((p: Preference) => `- ${p.setting}: ${p.value}`).join('\n');
+        const preferencesString = preferences.map((p: Preference) => `- ${p.type}: ${p.value}`).join('\n');
         const keywordsString = keywords.map((k: Keyword) => k.word).join(', ');
 
         const result = await generateBlogContent({

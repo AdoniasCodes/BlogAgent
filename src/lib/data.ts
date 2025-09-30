@@ -6,9 +6,9 @@ let projects: Project[] = [
 ];
 
 let preferences: Preference[] = [
-  { id: 'pref_1', projectId: 'proj_1', setting: 'Tone', value: 'Authoritative yet accessible' },
-  { id: 'pref_2', projectId: 'proj_1', setting: 'Style', value: 'Data-driven storytelling' },
-  { id: 'pref_3', projectId: 'proj_1', setting: 'Structure', value: 'Start with a key insight, provide evidence, then conclude with actionable advice.' },
+  { id: 'pref_1', projectId: 'proj_1', type: 'Tone', value: 'Authoritative yet accessible' },
+  { id: 'pref_2', projectId: 'proj_1', type: 'Style', value: 'Data-driven storytelling' },
+  { id: 'pref_3', projectId: 'proj_1', type: 'Structure', value: 'Start with a key insight, provide evidence, then conclude with actionable advice.' },
 ];
 
 let keywords: Keyword[] = [
@@ -68,11 +68,22 @@ export async function getPreferences(projectId: string): Promise<Preference[]> {
   return preferences.filter(p => p.projectId === projectId);
 }
 
-export async function addPreference(projectId: string, setting: string, value: string): Promise<Preference> {
+export async function addPreference(projectId: string, type: string, value: string): Promise<Preference> {
   await simulateDelay();
-  const newPreference: Preference = { id: `pref_${Date.now()}`, projectId, setting, value };
+  const newPreference: Preference = { id: `pref_${Date.now()}`, projectId, type, value };
   preferences.push(newPreference);
   return newPreference;
+}
+
+export async function addManyPreferences(projectId: string, newPreferences: { type: string, value: string }[]): Promise<void> {
+    await simulateDelay();
+    const toAdd: Preference[] = newPreferences.map(p => ({
+        id: `pref_${Date.now()}_${Math.random()}`,
+        projectId,
+        type: p.type,
+        value: p.value,
+    }));
+    preferences.push(...toAdd);
 }
 
 export async function deletePreference(id: string): Promise<void> {
@@ -92,6 +103,17 @@ export async function addKeyword(projectId: string, word: string): Promise<Keywo
   const newKeyword: Keyword = { id: `key_${Date.now()}`, projectId, word };
   keywords.push(newKeyword);
   return newKeyword;
+}
+
+export async function addManyKeywords(projectId: string, words: string[]): Promise<void> {
+  await simulateDelay();
+  const toAdd: Keyword[] = words.map(word => ({
+    id: `key_${Date.now()}_${Math.random()}`,
+    projectId,
+    word: word.trim(),
+  })).filter(k => k.word.length > 0);
+
+  keywords.push(...toAdd);
 }
 
 export async function deleteKeyword(id: string): Promise<void> {
