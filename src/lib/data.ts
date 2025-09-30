@@ -77,8 +77,8 @@ export async function addPreference(projectId: string, type: string, value: stri
 
 export async function addManyPreferences(projectId: string, newPreferences: { type: string, value: string }[]): Promise<void> {
     await simulateDelay();
-    const toAdd: Preference[] = newPreferences.map(p => ({
-        id: `pref_${Date.now()}_${Math.random()}`,
+    const toAdd: Preference[] = newPreferences.map((p, i) => ({
+        id: `pref_${Date.now()}_${i}`,
         projectId,
         type: p.type,
         value: p.value,
@@ -107,8 +107,8 @@ export async function addKeyword(projectId: string, word: string): Promise<Keywo
 
 export async function addManyKeywords(projectId: string, words: string[]): Promise<void> {
   await simulateDelay();
-  const toAdd: Keyword[] = words.map(word => ({
-    id: `key_${Date.now()}_${Math.random()}`,
+  const toAdd: Keyword[] = words.map((word, i) => ({
+    id: `key_${Date.now()}_${i}`,
     projectId,
     word: word.trim(),
   })).filter(k => k.word.length > 0);
@@ -158,7 +158,7 @@ export async function getBlogs(projectId: string): Promise<Blog[]> {
 
 export async function addBlog(projectId: string, title: string, funnel_stage: 'TOFU' | 'MOFU' | 'BOFU', content_md: string): Promise<Blog> {
   await simulateDelay();
-  const newBlog: Blog = { id: `blog_${Date.now()}`, projectId, title, funnel_stage, content_md, created_at: new Date('2023-10-29T12:00:00Z') };
+  const newBlog: Blog = { id: `blog_${Date.now()}`, projectId, title, funnel_stage, content_md, created_at: new Date() };
   blogs.unshift(newBlog);
   return newBlog;
 }
