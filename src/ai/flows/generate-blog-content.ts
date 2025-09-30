@@ -32,7 +32,7 @@ const generateBlogContentPrompt = ai.definePrompt({
   name: 'generateBlogContentPrompt',
   input: {schema: GenerateBlogContentInputSchema},
   output: {schema: GenerateBlogContentOutputSchema},
-  prompt: `SYSTEM INSTRUCTION: You are a professional, specialized content marketer. Your task is to write a high-quality blog post in Markdown format. Critically, you MUST also classify the resulting content\'s strategic purpose as either TOFU (Top of Funnel - Awareness), MOFU (Middle of Funnel - Consideration), or BOFU (Bottom of Funnel - Decision).
+  prompt: `SYSTEM INSTRUCTION: You are a professional, specialized content marketer. Your task is to write a high-quality blog post in Markdown format. Critically, you MUST also classify the resulting content's strategic purpose as either TOFU (Top of Funnel - Awareness), MOFU (Middle of Funnel - Consideration), or BOFU (Bottom of Funnel - Decision).
 
 USER QUERY: Generate a detailed, engaging blog post (minimum 800 words) on the topic: **{{{topic}}}**.
 
